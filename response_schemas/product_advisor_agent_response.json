@@ -1,0 +1,88 @@
+{
+  "agent_name": "Product Advisor Agent",
+  "agent_id": "69a27a14fc94455e7546bdd6",
+  "description": "Engages users in conversation to understand their preferences, budget, use case, and past purchases. Searches the product knowledge base to deliver personalized recommendations with comparison insights. Handles follow-up questions and refinement within the same session.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "response_type": "string",
+    "message": "string",
+    "products": [
+      {
+        "name": "string",
+        "price": "string",
+        "category": "string",
+        "description": "string",
+        "keyFeatures": [
+          "string"
+        ],
+        "fitReasoning": "string",
+        "fitScore": "number"
+      }
+    ],
+    "comparison": {
+      "products": [
+        "string"
+      ],
+      "features": [
+        {
+          "feature": "string",
+          "values": [
+            "string"
+          ]
+        }
+      ],
+      "pros": [
+        [
+          "string"
+        ]
+      ],
+      "cons": [
+        [
+          "string"
+        ]
+      ]
+    }
+  },
+  "example_response": {
+    "response_type": "Type of response: greeting, recommendations, comparison, clarification, general",
+    "message": "The main conversational message from the agent",
+    "products": [
+      {
+        "name": "Product name",
+        "price": "Product pricing info",
+        "category": "Product category",
+        "description": "Short product description",
+        "keyFeatures": [
+          "sample string"
+        ],
+        "fitReasoning": "Why this product fits the user needs",
+        "fitScore": 0
+      }
+    ],
+    "comparison": {
+      "products": [
+        "sample string"
+      ],
+      "features": [
+        {
+          "feature": "sample string",
+          "values": [
+            "sample string"
+          ]
+        }
+      ],
+      "pros": [
+        [
+          "sample string"
+        ]
+      ],
+      "cons": [
+        [
+          "sample string"
+        ]
+      ]
+    }
+  }
+}

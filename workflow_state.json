@@ -1,0 +1,30 @@
+{
+  "agents": [
+    {
+      "agent_id": "69a27a14fc94455e7546bdd6",
+      "agent_name": "Product Advisor Agent",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.5,
+      "top_p": 0.95,
+      "rag_id": "69a279f900c2d274880f6c75",
+      "rag_name": "productcatalogkbmjkx",
+      "has_knowledge_base": true,
+      "agent_type": "json",
+      "file_output": false,
+      "image_output": false,
+      "voice_output": false
+    }
+  ],
+  "workflow": {
+    "nodes": [
+      {"id": "input_node", "type": "Input", "label": "User Query", "nodeCategory": "input"},
+      {"id": "product_advisor_agent", "type": "Agent", "label": "Product Advisor Agent", "nodeCategory": "agent"},
+      {"id": "output_node", "type": "Output", "label": "Recommendations", "nodeCategory": "end"}
+    ],
+    "edges": [
+      {"source": "input_node", "target": "product_advisor_agent"},
+      {"source": "product_advisor_agent", "target": "output_node"}
+    ]
+  }
+}

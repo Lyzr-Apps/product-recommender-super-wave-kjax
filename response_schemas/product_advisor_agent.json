@@ -1,0 +1,126 @@
+{
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "agent_id": "69a27a14fc94455e7546bdd6",
+  "agent_name": "Product Advisor Agent",
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "response_type": {
+            "type": "string",
+            "description": "Type of response: greeting, recommendations, comparison, clarification, general"
+          },
+          "message": {
+            "type": "string",
+            "description": "The main conversational message from the agent"
+          },
+          "products": {
+            "type": "array",
+            "description": "List of recommended products",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "Product name"
+                },
+                "price": {
+                  "type": "string",
+                  "description": "Product pricing info"
+                },
+                "category": {
+                  "type": "string",
+                  "description": "Product category"
+                },
+                "description": {
+                  "type": "string",
+                  "description": "Short product description"
+                },
+                "keyFeatures": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Key features list"
+                },
+                "fitReasoning": {
+                  "type": "string",
+                  "description": "Why this product fits the user needs"
+                },
+                "fitScore": {
+                  "type": "number",
+                  "description": "Fit score 1-10"
+                }
+              },
+              "required": ["name", "price", "category", "description", "keyFeatures", "fitReasoning", "fitScore"],
+              "additionalProperties": false
+            }
+          },
+          "comparison": {
+            "type": "object",
+            "description": "Comparison data when user asks to compare",
+            "properties": {
+              "products": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Names of products being compared"
+              },
+              "features": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "feature": {
+                      "type": "string"
+                    },
+                    "values": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "required": ["feature", "values"],
+                  "additionalProperties": false
+                },
+                "description": "Feature comparison rows"
+              },
+              "pros": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "description": "Pros for each product"
+              },
+              "cons": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "description": "Cons for each product"
+              }
+            },
+            "required": ["products", "features", "pros", "cons"],
+            "additionalProperties": false
+          }
+        },
+        "required": ["response_type", "message", "products", "comparison"],
+        "additionalProperties": false
+      }
+    }
+  }
+}
